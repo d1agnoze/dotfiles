@@ -106,6 +106,10 @@ if ! shopt -oq posix; then
 fi
 
 eval "$(oh-my-posh init bash --config ~/dotfiles/.config/oh-my-posh/theme.omp.json)"
+# Keep prompt hooks as separate commands so zoxide does not append a second ';'.
+if [[ $(declare -p PROMPT_COMMAND 2>/dev/null) != "declare -a"* ]]; then
+    PROMPT_COMMAND=("${PROMPT_COMMAND:-}")
+fi
 eval "$(zoxide init bash)"
 fastfetch
 

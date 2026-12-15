@@ -62,8 +62,7 @@ map("n", "<leader>sl", ":Lazy<CR>", { desc = "Open Lazy", silent = true })
 --Lsp inlay hint: Neovim 0.10
 map("n", "<leader>ih", function()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-  vim.cmd "DapVirtualTextToggle"
-end, { desc = "toggle inlay hint ( and DAP virtual text)", noremap = true, silent = false })
+end, { desc = "toggle inlay hint", noremap = true, silent = false })
 
 -- command mode
 map("c", "<C-k>", "\\(\\)<Left><Left>", { noremap = true, silent = true })
@@ -135,22 +134,6 @@ end, { desc = "DAP step back" })
 map("n", "<F2>", function()
   require("dap").toggle_breakpoint()
 end, { desc = "DAP toggle breakpoint", noremap = true, silent = true })
-
---- FCITX
-if vim.loop.os_uname().sysname == "Linux" or vim.loop.os_uname().sysname == "Unix" then
-  map("i", "<C-f>", function()
-    require("vdac.fcitx").toggleImname()
-  end, { noremap = true, desc = "toggle fcitx" })
-  vim.api.nvim_create_autocmd("InsertLeavePre", {
-    pattern = "*",
-    callback = function()
-      local s = require "vdac.fcitx"
-      if s.getFcitx() ~= "" then
-        vim.fn.system(s.getFcitx() .. " -s " .. s.imname_us)
-      end
-    end,
-  })
-end
 
 map("n", "<leader>td", "<cmd>TodoTelescope keywords=TODO,FIX initial_mode=normal<cr>", { noremap = true })
 map(

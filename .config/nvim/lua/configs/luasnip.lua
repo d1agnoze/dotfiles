@@ -57,12 +57,16 @@ local tryc = s(
   )
 )
 
-local jsd = s({ trig = "jd", dscr = "Jsdoc" }, fmta(
-  [[
+local jsd = s(
+  { trig = "jd", dscr = "Jsdoc" },
+  fmta(
+    [[
   /**
     * @<>
-    **/]]
-  , { i(1) }))
+    **/]],
+    { i(1) }
+  )
+)
 
 local clog = s({ trig = "log", dscr = "Console log" }, fmta([[console.log(<>)]], { i(1, "var") }))
 local prdate = s({ trig = "date", namr = "Date", dscr = "Date in the form of YYYY-MM-DD" }, { func(date, {}) })

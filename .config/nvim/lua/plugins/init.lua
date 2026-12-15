@@ -19,14 +19,14 @@ return {
       return require "nvchad.configs.gitsigns"
     end,
     config = function()
-      require "vdac.gitsigns"
+      require "configs.gitsigns"
     end,
   },
   {
     "nvim-telescope/telescope.nvim",
     cmd = "Telescope",
-    dependencies = require("vdac.telescope").deps,
-    opts = require("vdac.telescope").opts,
+    dependencies = require("configs.telescope").deps,
+    opts = require("configs.telescope").opts,
   },
   {
     "L3MON4D3/LuaSnip",
@@ -34,7 +34,7 @@ return {
     build = "make install_jsregexp",
     config = function()
       require("luasnip").setup()
-      require "vdac.snip"
+      require "configs.luasnip"
     end,
   },
   {
@@ -47,13 +47,12 @@ return {
   {
     "neovim/nvim-lspconfig",
     config = function()
-      require("nvchad.configs.lspconfig").defaults()
       require "configs.lspconfig"
     end,
   },
   {
     "williamboman/mason.nvim",
-    opts = require "vdac.mason",
+    opts = require "configs.mason",
   },
   { "tpope/vim-dispatch", lazy = false },
   { "nvim-lua/plenary.nvim", lazy = false },
@@ -66,7 +65,7 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
-    opts = require "vdac.tree-sitter",
+    opts = require "configs.treesitter",
     init = function()
       require("nvim-treesitter-textobjects").setup { select = { enable = true, lookahead = true } }
       vim.keymap.set({ "x", "o" }, "af", function()
@@ -84,24 +83,15 @@ return {
     branch = "harpoon2",
     dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
     config = function()
-      require("vdac.harpoon").config()
+      require("configs.harpoon").config()
     end,
-    keys = require("vdac.harpoon").keys,
-  },
-  {
-    "Exafunction/codeium.nvim",
-    event = "InsertEnter",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "hrsh7th/nvim-cmp",
-    },
-    opts = {},
+    keys = require("configs.harpoon").keys,
   },
   {
     "folke/trouble.nvim",
-    opts = require("vdac.trouble").opts,
-    cmd = require("vdac.trouble").cmd,
-    keys = require("vdac.trouble").keys,
+    opts = require("configs.trouble").opts,
+    cmd = require("configs.trouble").cmd,
+    keys = require("configs.trouble").keys,
   },
   {
     "nvimdev/lspsaga.nvim",
@@ -127,7 +117,7 @@ return {
     dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
     lazy = false,
     config = function()
-      require "vdac.todo"
+      require "configs.todo"
     end,
   },
   {
@@ -171,22 +161,9 @@ return {
     config = function()
       require("dap-go").setup()
       require "configs.dap"
-      require "vdac.dap_ui"
+      require "configs.dap_ui"
     end,
   },
-  {
-    "stevearc/aerial.nvim",
-    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
-    event = { "LspAttach" },
-    enabled = false,
-    opts = {
-      filter_kind = false,
-    },
-    keys = {
-      { "<leader>lis", "<cmd>AerialToggle<CR>", "n", desc = "Toggle Aerial" },
-    },
-  },
-
   {
     "hedyhli/outline.nvim",
     event = { "LspAttach" },
@@ -215,7 +192,7 @@ return {
       { "<leader>ko", desc = "Kulala: Open scratchpad" },
     },
     ft = { "http", "rest" },
-    opts = require "vdac.kulala",
+    opts = require "configs.kulala",
   },
   {
     "zbirenbaum/copilot-cmp",
@@ -234,7 +211,5 @@ return {
       end,
     },
   },
-  -- Lazy.nvim
-  require "configs.opencode",
-  require "configs.claude",
+  { "folke/snacks.nvim" },
 }

@@ -1,10 +1,7 @@
--- EXAMPLE
+require("nvchad.configs.lspconfig").defaults()
+
 local map = vim.keymap.set
--- local on_attach = require("nvchad.configs.lspconfig").on_attach
--- local on_init = require("nvchad.configs.lspconfig").on_init
--- local capabilities = require("nvchad.configs.lspconfig").capabilities
--- local lspconfig = require "lspconfig"
-local init = require "vdac.bootstrap"
+local init = require "configs.tools"
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("my.lsp", {}),

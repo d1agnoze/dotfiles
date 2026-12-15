@@ -1,6 +1,6 @@
 local M = {}
 
-local init = require "vdac.bootstrap"
+local init = require "configs.tools"
 
 ---@type string[]
 local installs = {}

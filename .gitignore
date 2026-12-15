@@ -7,3 +7,4 @@ opencode*notifier*state.json
 tmux*.log
 .config/agents/skills/synced/
 .config/agents/skills/.trash
+.config/opencode/service.json

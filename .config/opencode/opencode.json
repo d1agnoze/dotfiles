@@ -41,6 +41,18 @@
       "type": "local",
       "command": ["npx", "-y", "@shopify/dev-mcp@latest"],
       "enabled": false
+    },
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/vdac/.local/bin/browse",
+          "mcp"
+        ],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
     }
   }
 }

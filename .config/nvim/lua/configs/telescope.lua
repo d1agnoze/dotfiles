@@ -2,7 +2,6 @@ local action = require "telescope.actions"
 local M = {}
 M.deps = {
   "nvim-treesitter/nvim-treesitter",
-  "nvim-telescope/telescope-dap.nvim",
   "nvim-telescope/telescope-frecency.nvim",
   "nvim-telescope/telescope-ui-select.nvim",
 }
@@ -27,10 +26,9 @@ M.opts = {
       previewer = true,
     },
   },
-  extensions_list = { "dap", "frecency" },
+  extensions_list = { "frecency" },
   extensions = {
     frecency = { show_unindexed = true },
-    dap = { prompt_title = "[ Debugger ]" },
     kulala = { initial_mode = "normal" },
     ["ui-select"] = {
       function()

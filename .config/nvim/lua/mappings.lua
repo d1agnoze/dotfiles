@@ -86,54 +86,11 @@ end
 map("n", "<leader>fs", symbol_search, { desc = "lsp workspace symbols", silent = true })
 map("n", "<leader>fk", "<CMD>:Telescope keymaps<CR>", { desc = "Telescope keymaps", silent = true })
 map("n", "<leader>fl", "<CMD>:Lspsaga finder<CR>", { desc = "lspsaga symbols finder", silent = true })
-map("n", "<leader>dl", function()
-  require("telescope").extensions.dap.commands {}
-end, { desc = "lspsaga code_action", silent = true, noremap = true })
---
 -- TOGGLE TRANSPARENCY
-map("n", "<leader>de", function()
-  require("dapui").eval(nil, { enter = true })
-end, { desc = "DAP evaluate", noremap = true, silent = true })
 
 map("n", "<leader>tR", function()
   require("base46").toggle_transparency()
 end, { desc = "toggle transparency" })
-
-map("n", "<leader>dc", function()
-  require("dap").continue()
-end, { desc = "DAP continue", noremap = true, silent = true })
-
-map("n", "<F5>", function()
-  require("dap").restart()
-end, { desc = "DAP restart" })
-
-map("n", "<F9>", function()
-  require("dap").step_over()
-end, { desc = "DAP step over" })
-
-map("n", "<F10>", function()
-  require("dap").step_into()
-end, { desc = "DAP step into" })
-
-map("n", "<leader>dD", function()
-  require("dap").terminate()
-end, { desc = "DAP stop (terminate)" })
-
-map("n", "<leader>dd", function()
-  require("dap").disconnect()
-end, { desc = "DAP stop (disconnect)" })
-
-map("n", "<F11>", function()
-  require("dap").step_out()
-end, { desc = "DAP step out" })
-
-map("n", "<F12>", function()
-  require("dap").step_back()
-end, { desc = "DAP step back" })
-
-map("n", "<F2>", function()
-  require("dap").toggle_breakpoint()
-end, { desc = "DAP toggle breakpoint", noremap = true, silent = true })
 
 map("n", "<leader>td", "<cmd>TodoTelescope keywords=TODO,FIX initial_mode=normal<cr>", { noremap = true })
 map(
@@ -149,9 +106,6 @@ map(
   { noremap = true, silent = true }
 )
 map("n", "<leader>ta", "<cmd>TodoTelescope initial_mode=normal<cr>", { noremap = true, silent = true })
-map("n", "<leader>fc", function()
-  require("telescope").extensions.dap.configurations {}
-end, { noremap = true, silent = true, desc = "DAP configurations" })
 
 map("v", "<leader>rs", ":vimgrep // %<Left><Left><Left>", { desc = "find in selection" })
 

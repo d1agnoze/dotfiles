@@ -150,21 +150,6 @@ return {
     },
   },
   {
-    "mfussenegger/nvim-dap",
-    dependencies = {
-      "leoluz/nvim-dap-go",
-      "williamboman/mason.nvim",
-      "rcarriga/nvim-dap-ui",
-      "mxsdev/nvim-dap-vscode-js",
-      "nvim-neotest/nvim-nio",
-    },
-    config = function()
-      require("dap-go").setup()
-      require "configs.dap"
-      require "configs.dap_ui"
-    end,
-  },
-  {
     "hedyhli/outline.nvim",
     event = { "LspAttach" },
     keys = {

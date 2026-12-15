@@ -6,7 +6,6 @@
 ---@class Bootstrap
 ---@field treesitter string[]
 ---@field lsp LspConf[]
----@field daps string[]
 ---@field linters string[]
 ---@field fmts string[]
 local M = {}
@@ -32,11 +31,6 @@ M.lsp = {
   { name = "vue-language-server", cmd = "vue_ls" },
   { name = "laravel-ls", cmd = "laravel_ls" },
   { name = "intelephense", cmd = "intelephense" },
-}
-
-M.daps = {
-  "cpptools",
-  "go-debug-adapter",
 }
 
 M.fmts = {

@@ -13,6 +13,13 @@ return {
     end,
   },
   {
+    "fang2hou/go-impl.nvim",
+    ft = "go",
+    cmd = "GoImplOpen",
+    dependencies = { "MunifTanjim/nui.nvim", "nvim-telescope/telescope.nvim" },
+    opts = { picker = "telescope" },
+  },
+  {
     "lewis6991/gitsigns.nvim",
     event = "User FilePost",
     opts = function()
